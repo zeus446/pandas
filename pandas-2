@@ -1,0 +1,88 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+def create():
+    data = pd.read_csv("enter your csv's path here here")
+    dff = pd.DataFrame(data)
+    print(dff)
+    return dff
+
+def avg_performance_by_department():
+    df = create()
+    data = df.groupby('Department')['Performance_Score'].mean()
+    print(data)
+
+def plot_hours_vs_performance():
+    df = create()
+    x = df.groupby('Department')['Working_Hours'].mean()
+    y = df.groupby('Department')['Performance_Score'].mean()
+    plt.bar(x,y,edgecolor = 'black',color = 'aquamarine')
+    plt.xlabel('hours')
+    plt.ylabel('performance')
+    plt.title('hours vs performance')
+    plt.grid(axis = 'y',linestyle = '--',alpha = 0.6)
+    plt.tight_layout()
+    plt.show()
+
+def plot_department_vs_performance():
+    df = create()
+    group = df.groupby('Department')['Performance_Score'].mean()
+    x = group.index
+    y = group.values
+    plt.bar(x,y,edgecolor = 'black',color = 'aquamarine')
+    plt.xlabel('department')
+    plt.ylabel('performance')
+    plt.title('department vs performance')
+    plt.grid(axis = 'y',linestyle = '--',alpha = 0.6)
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_department_vs_hours():
+    df = create()
+    group = df.groupby('Department')['Working_Hours'].mean()
+    x = group.index
+    y = group.values
+    plt.bar(x,y,edgecolor = 'black',color = 'aquamarine')
+    plt.xlabel('department')
+    plt.ylabel('hours')
+    plt.title('department vs hours')
+    plt.grid(axis = 'y',linestyle = '--',alpha = 0.6)
+    plt.tight_layout()
+    plt.show()
+
+def plot_attrition_pie():
+    df = create()
+    rates  = df['Attrition'].value_counts()
+    colors = ['blue','green']
+    plt.pie(rates,labels = ['yes','no'],autopct = '%1.1f%%',colors = colors,wedgeprops={'edgecolor':'black'})
+    plt.title('pie chart')
+    plt.tight_layout()
+    plt.show()
+
+def main():
+    while True:
+        print('data analysis')
+        print('1. create() \n 2.avg_performance_by_department \n 3. plot_hours_vs_performance \n 4. plot_attrition_pie 5. plot_department_vs_performance \n 6. plot_department_vs_hours \n 7. exit ')
+        ch = int(input('enter choice :'))
+        if ch == 1:
+            create()
+        elif ch == 2:
+            avg_performance_by_department()
+        elif ch == 3:
+            plot_hours_vs_performance()
+        elif ch == 4:
+            plot_attrition_pie()
+        elif ch == 5 :
+            plot_department_vs_performance()
+        elif ch == 6:
+            plot_department_vs_hours()
+        elif ch == 7:
+            print('Exiting....')
+            break
+        else:
+            print('invalid choice please pick a valid choice')
+
+main()
+    
